@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            margin-bottom: 30px;
+        }
+
+        .form-section, .employees-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .form-section h2, .employees-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .employee-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: transform 0.2s ease;
+        }
+
+        .employee-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .employee-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .employee-info div {
+            font-size: 14px;
+        }
+
+        .employee-info strong {
+            color: #667eea;
+        }
+
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .employee-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Employee Management System</h1>
+            <p>Add and manage employee information</p>
+        </div>
+
+
+        <div class="form-section">
+            <h2>Add New Employee</h2>
+            
+            <div class="success-message" id="successMessage">
+                Employee added successfully!
+            </div>
+            
+            <div class="error-message" id="errorMessage">
+                Please fill in all required fields.
+            </div>
+
+            <form id="employeeForm">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="fatherName">Father Name *</label>
+                    <input type="text" id="fatherName" name="fatherName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="idCard">ID Card Number *</label>
+                    <input type="text" id="idCard" name="idCard" placeholder="e.g., 12345-1234567-1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="id">Employee ID *</label>
+                    <input type="text" id="id" name="id" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="designation">Designation *</label>
+                    <input type="text" id="designation" name="designation" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phonenumber">Phone Number *</label>
+                    <input type="tel" id="phonenumber" name="phonenumber" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address *</label>
+                    <textarea id="address" name="address" rows="3" placeholder="Enter complete address" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="experience">Experience *</label>
+                    <input type="number" id="experience" name="experience" placeholder="e.g., 2" min="0" step="0.1" required>
+                    <small style="color: #666; font-size: 12px;">Years will be added automatically</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="lead">Team Lead *</label>
+                    <input type="text" id="lead" name="lead" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="hobbies">Favourite Hobbies</label>
+                    <textarea id="hobbies" name="hobbies" rows="2" placeholder="e.g., Reading, Swimming, Photography"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="quote">Favourite Quote</label>
+                    <textarea id="quote" name="quote" rows="2" placeholder="Enter your favourite quote or motto"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="baseSalary">Base Salary *</label>
+                    <input type="number" id="baseSalary" name="baseSalary" min="0" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="bonus">Bonus</label>
+                    <input type="number" id="bonus" name="bonus" min="0" step="0.01" value="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="rent">Rent Allowance</label>
+                    <input type="number" id="rent" name="rent" min="0" step="0.01" value="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="medical">Medical Allowance</label>
+                    <input type="number" id="medical" name="medical" min="0" step="0.01" value="0">
+                </div>
+
+                <button type="submit" class="btn">Add Employee</button>
+            </form>
+        </div>
+
+        <div class="employees-section">
+            <h2>Current Employees</h2>
+            <div id="employeesList">
+                <!-- Employee cards will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
